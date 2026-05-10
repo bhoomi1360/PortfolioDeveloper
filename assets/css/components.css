@@ -1,0 +1,198 @@
+/* components.css - Professional UI Components */
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s-3) var(--s-6);
+    border-radius: var(--r-md);
+    font-weight: 600;
+    font-size: var(--t-sm);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    gap: var(--s-2);
+}
+
+.btn-primary {
+    background-color: var(--clr-brand);
+    color: var(--clr-text-inv);
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-brand-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background-color: var(--clr-surface-2);
+    color: var(--clr-text);
+    border: 1px solid var(--clr-border);
+}
+
+.btn-secondary:hover {
+    background-color: var(--clr-border);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--clr-border);
+    color: var(--clr-text);
+}
+
+.btn-outline:hover {
+    border-color: var(--clr-brand);
+    color: var(--clr-brand);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Cards */
+.card {
+    background-color: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--r-lg);
+    padding: var(--s-6);
+    transition: var(--transition);
+}
+
+.card-hover:hover {
+    border-color: var(--clr-brand);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+/* Inputs */
+.form-group {
+    margin-bottom: var(--s-4);
+}
+
+.form-label {
+    display: block;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    margin-bottom: var(--s-1);
+    color: var(--clr-text);
+}
+
+.form-control {
+    width: 100%;
+    padding: var(--s-3) var(--s-4);
+    background-color: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--r-md);
+    font-size: var(--t-base);
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--clr-brand);
+    box-shadow: 0 0 0 3px var(--clr-brand-alpha);
+}
+
+.form-control::placeholder {
+    color: var(--clr-text-muted);
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--clr-border);
+    transition: var(--transition);
+}
+
+.dark-mode .navbar {
+    background-color: rgba(15, 23, 42, 0.8);
+}
+
+.navbar.scrolled {
+    padding: var(--s-2) 0;
+}
+
+.navbar-content {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: var(--t-md);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--s-8);
+}
+
+.nav-link {
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--clr-text-muted);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--clr-brand);
+}
+
+/* Toasts */
+.toast-container {
+    position: fixed;
+    bottom: var(--s-6);
+    right: var(--s-6);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+}
+
+.toast {
+    background-color: var(--clr-bg);
+    border: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-lg);
+    padding: var(--s-4) var(--s-6);
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-width: 300px;
+    animation: toastIn 0.3s var(--ease);
+}
+
+@keyframes toastIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-success { border-left: 4px solid var(--clr-success); }
+.toast-error { border-left: 4px solid var(--clr-error); }
+.toast-warning { border-left: 4px solid var(--clr-warning); }
+
+/* Badge */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--r-full);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    background-color: var(--clr-surface-2);
+    color: var(--clr-text-muted);
+}

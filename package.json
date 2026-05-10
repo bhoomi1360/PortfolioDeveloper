@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-developer",
+  "version": "1.0.0",
+  "description": "Professional Portfolio Builder for Developers",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "portfolio",
+    "builder",
+    "developer"
+  ],
+  "author": "",
+  "license": "MIT"
+}

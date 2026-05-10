@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Modern Startup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #4F46E5;
+            --bg: #0b0f1a;
+            --surface: rgba(30, 41, 59, 0.5);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --ease: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at 0% 0%, rgba(79, 70, 229, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 100% 100%, rgba(79, 70, 229, 0.1) 0%, transparent 50%);
+            color: var(--text); 
+            margin: 0; 
+            line-height: 1.6; 
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 100px 24px; }
+        header { text-align: center; margin-bottom: 80px; }
+        h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; letter-spacing: -2px; line-height: 1; margin-bottom: 16px; }
+        .role { font-size: 1.25rem; color: var(--primary); font-weight: 600; margin-bottom: 24px; }
+        .bio { font-size: 1.1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+        section { margin-bottom: 100px; }
+        h2 { 
+            font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 40px; 
+            display: flex; align-items: center; gap: 16px; opacity: 0.9;
+            text-transform: uppercase; letter-spacing: 2px;
+        }
+        h2::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, rgba(255,255,255,0.1), transparent); }
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .project-card { 
+            background: var(--surface); 
+            border: 1px solid rgba(255,255,255,0.05); 
+            padding: 32px; 
+            border-radius: 20px; 
+        }
+        footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 60px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Developer Name</h1>
+            <div class="role">Software Engineer</div>
+            <p class="bio">Building high-performance web applications with a focus on clean code and user experience.</p>
+        </header>
+        <section>
+            <h2>Selected Work</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <h3 style="font-family: 'Outfit', sans-serif; color: #fff;">E-Commerce Platform</h3>
+                    <p style="color: var(--text-muted);">A full-stack React application with real-time inventory and Stripe integration.</p>
+                </div>
+                <div class="project-card">
+                    <h3 style="font-family: 'Outfit', sans-serif; color: #fff;">AI Content Generator</h3>
+                    <p style="color: var(--text-muted);">Leveraging OpenAI APIs to generate SEO-optimized blog posts in seconds.</p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            &copy; 2026 Developer Name // PortfolioDeveloper
+        </footer>
+    </div>
+</body>
+</html>

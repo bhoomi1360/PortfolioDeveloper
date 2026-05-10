@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Neo-Brutalist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #ff3e00; 
+            --bg: #000;
+            --text: #fff;
+        }
+        body { 
+            font-family: 'Space Grotesk', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            line-height: 1.2; 
+        }
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            border-bottom: 2px solid #fff;
+        }
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(3rem, 10vw, 8rem);
+            text-transform: uppercase;
+            margin: 0;
+            line-height: 0.8;
+        }
+        .hero-sub {
+            font-size: clamp(1rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-top: 20px;
+            color: var(--primary);
+        }
+        .container { padding: 80px 5%; }
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            border-bottom: 2px solid #fff;
+            padding-bottom: 20px;
+        }
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2px;
+            background: #fff;
+            border: 2px solid #fff;
+        }
+        .project-item {
+            background: #000;
+            padding: 40px;
+        }
+        footer {
+            padding: 60px 5%;
+            border-top: 2px solid #fff;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <h1>Creative Name</h1>
+        <div class="hero-sub">Digital Architect</div>
+    </section>
+    <div class="container">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="project-grid">
+            <div class="project-item">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 2rem; text-transform: uppercase; margin: 0 0 16px 0;">Portfolio v3</h3>
+                <p style="opacity: 0.7;">A minimalist exploration of typography and white space.</p>
+            </div>
+            <div class="project-item">
+                <h3 style="font-family: 'Syne', sans-serif; font-size: 2rem; text-transform: uppercase; margin: 0 0 16px 0;">Design System</h3>
+                <p style="opacity: 0.7;">Scaling design for enterprise teams.</p>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div>&copy; 2026</div>
+        <div>Creative Name // PORTFOLIO</div>
+    </footer>
+</body>
+</html>

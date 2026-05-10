@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Builder | PortfolioDeveloper</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/builder.css">
+</head>
+<body>
+    
+    <div class="builder-layout">
+        <!-- Sidebar -->
+        <aside class="builder-sidebar">
+            <div class="builder-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+                        <path d="M10 10H22V14H10V10ZM10 18H18V22H10V18Z" fill="white"/>
+                    </svg>
+                    <span style="font-size: var(--t-base);">PortfolioDeveloper</span>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-primary" onclick="Generator.downloadHTML()" style="padding: var(--s-2) var(--s-4); font-size: var(--t-xs);">Download Portfolio</button>
+                    <a href="index.html" class="btn btn-secondary" style="padding: var(--s-2) var(--s-4); font-size: var(--t-xs);">Exit Builder</a>
+                </div>
+            </div>
+
+            <div class="builder-steps-nav">
+                <div class="step-nav-item active" data-step="1"></div>
+                <div class="step-nav-item" data-step="2"></div>
+                <div class="step-nav-item" data-step="3"></div>
+                <div class="step-nav-item" data-step="4"></div>
+                <div class="step-nav-item" data-step="5"></div>
+            </div>
+
+            <div class="builder-content">
+                <form id="portfolio-form">
+                    <!-- Step 1: Identity -->
+                    <div class="step-section active" data-step="1">
+                        <h2 class="section-title">Professional Identity</h2>
+                        <p class="section-subtitle">How should you be presented to the world?</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="fullName" class="form-control" placeholder="e.g. Alex Rivera" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Current Role</label>
+                            <input type="text" name="title" class="form-control" placeholder="e.g. Senior Frontend Engineer" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="e.g. alex@rivera.dev" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number (Optional)</label>
+                            <input type="tel" name="phone" class="form-control" placeholder="e.g. +1 234 567 890">
+                        </div>
+                        <div class="grid gap-4">
+                            <div class="form-group">
+                                <label class="form-label">GitHub URL</label>
+                                <input type="url" name="github" class="form-control" placeholder="https://github.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">LinkedIn URL</label>
+                                <input type="url" name="linkedin" class="form-control" placeholder="https://linkedin.com/in/...">
+                            </div>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label class="form-label">Bio / Elevator Pitch</label>
+                            <textarea name="bio" class="form-control" rows="4" placeholder="Briefly describe what you do and what drives you..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Profile Image URL (Optional)</label>
+                            <input type="url" name="profileImg" class="form-control" placeholder="Paste ImgBB direct link or any image URL...">
+                        </div>
+
+                    </div>
+
+                    <!-- Step 2: Experience -->
+                    <div class="step-section" data-step="2">
+                        <h2 class="section-title">Work Experience</h2>
+                        <p class="section-subtitle">Detail your professional journey.</p>
+                        
+                        <div id="experience-list"></div>
+                        <button type="button" class="btn btn-outline" style="width: 100%;" onclick="Builder.addExperience()">+ Add Experience</button>
+                    </div>
+
+                    <!-- Step 3: Projects -->
+                    <div class="step-section" data-step="3">
+                        <h2 class="section-title">Featured Projects</h2>
+                        <p class="section-subtitle">Highlight your best work.</p>
+                        
+                        <div id="projects-list"></div>
+                        <button type="button" class="btn btn-outline" style="width: 100%;" onclick="Builder.addProject()">+ Add Project</button>
+                    </div>
+
+                    <!-- Step 4: Skills & Education -->
+                    <div class="step-section" data-step="4">
+                        <h2 class="section-title">Expertise & Background</h2>
+                        <p class="section-subtitle">What makes you a great candidate?</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Technical Skills (Comma separated)</label>
+                            <input type="text" name="skills" class="form-control" placeholder="e.g. React, TypeScript, Node.js, AWS">
+                        </div>
+                        
+                        <div style="margin-top: var(--s-8);">
+                            <label class="form-label">Education</label>
+                            <div id="education-list"></div>
+                            <button type="button" class="btn btn-outline" style="width: 100%;" onclick="Builder.addEducation()">+ Add Education</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Appearance & Export -->
+                    <div class="step-section" data-step="5">
+                        <h2 class="section-title">Final Touches</h2>
+                        <p class="section-subtitle">Choose your theme and export your site.</p>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Foundation Theme</label>
+                            <select name="theme" class="form-control" id="theme-selector">
+                                <option value="modern">Modern Startup (Dark Mode)</option>
+                                <option value="professional">Brutalist Professional (High Contrast)</option>
+                                <option value="creative">Creative Neo-Brutalist (Bold Dark)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Brand Color</label>
+                            <div class="flex gap-4 items-center">
+                                <input type="color" name="primaryColor" class="form-control" style="width: 60px; height: 44px; padding: 4px;" value="#4F46E5">
+                                <span class="text-muted" style="font-size: var(--t-xs);">This will be used for accents and buttons.</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: var(--s-12); padding: var(--s-6); background-color: var(--clr-brand-alpha); border-radius: var(--r-lg);">
+                            <h4 style="margin-bottom: var(--s-2);">Ready to launch?</h4>
+                            <p class="text-muted" style="font-size: var(--t-xs); margin-bottom: var(--s-6);">View your created portfolio live or download the source files.</p>
+                            <div class="grid gap-2">
+                                <button type="button" class="btn btn-primary" onclick="Generator.launchPortfolio()" style="margin-bottom: var(--s-2);">🚀 Launch Live Portfolio</button>
+                                <button type="button" class="btn btn-outline" onclick="Generator.downloadHTML()">Download index.html</button>
+                                <button type="button" class="btn btn-outline" onclick="Generator.downloadAllThemes()">📦 Download All 3 Themes (ZIP)</button>
+                                                                <button type="button" class="btn btn-outline" onclick="Generator.downloadZip()">Download Project Bundle</button>
+                                <button type="button" class="btn btn-outline" onclick="Generator.downloadJSON()" style="border-style: dashed;">Download Raw Data (JSON)</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="builder-footer">
+                <button type="button" class="btn btn-secondary" id="prev-btn" disabled>Back</button>
+                <button type="button" class="btn btn-primary" id="next-btn">Continue</button>
+            </div>
+        </aside>
+
+        <!-- Preview -->
+        <main class="builder-preview">
+            <div class="preview-controls">
+                <div class="device-switcher">
+                    <button class="device-btn active" data-device="desktop" title="Desktop View">🖥️</button>
+                    <button class="device-btn" data-device="tablet" title="Tablet View">📱</button>
+                    <button class="device-btn" data-device="mobile" title="Mobile View">📱</button>
+                </div>
+                <div class="flex gap-4 items-center">
+                    <div id="saving-indicator" class="text-muted" style="font-size: var(--t-xs); display: none;">Saving...</div>
+                    <button class="btn btn-secondary" style="padding: var(--s-2) var(--s-4); font-size: var(--t-xs);" onclick="Builder.updatePreview()">Refresh Preview</button>
+                </div>
+            </div>
+
+            <div class="preview-window" id="preview-window">
+                <iframe src="about:blank" class="preview-iframe" id="preview-iframe"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/builder.js"></script>
+    <script src="assets/js/generator.js"></script>
+</body>
+</html>

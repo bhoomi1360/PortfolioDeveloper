@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PortfolioDeveloper - The professional choice for developers to build and export premium portfolios in minutes.">
+    <title>PortfolioDeveloper | Professional Portfolio Builder</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+                    <path d="M10 10H22V14H10V10ZM10 18H18V22H10V18Z" fill="white"/>
+                </svg>
+                <span>PortfolioDeveloper</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#themes" class="nav-link">Themes</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="builder.html" class="btn btn-primary">Get Started — It's Free</a>
+            </div>
+            <div class="hamburger" style="display: none;">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-tag">Production Ready Portfolios</span>
+                    <h1 class="hero-title">Build a professional portfolio that <span class="text-brand">gets you hired.</span></h1>
+                    <p class="hero-description">Stop wasting hours on boilerplate. Choose a high-end theme, add your data, and export a production-ready website in minutes.</p>
+                    <div class="hero-actions">
+                        <a href="builder.html" class="btn btn-primary">Start Building Now</a>
+                        <a href="#themes" class="btn btn-secondary">Browse Themes</a>
+                        <button id="download-latest" class="btn btn-outline" style="display: none;" onclick="Generator.downloadHTML()">Download My Portfolio</button>
+                    </div>
+                </div>
+
+                <div class="hero-preview">
+                    <div class="hero-preview-header">
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                        <div style="flex: 1; text-align: center; font-size: 10px; color: var(--clr-text-muted);">preview.portfoliopro.io</div>
+                    </div>
+                    <div class="hero-preview-content">
+                        <div style="text-align: center;">
+                            <h2 style="font-size: var(--t-xl); margin-bottom: var(--s-2);">John Doe</h2>
+                            <p class="text-muted">Senior Software Engineer at TechCorp</p>
+                            <div class="flex gap-2 justify-between" style="margin-top: var(--s-8);">
+                                <div class="badge">React</div>
+                                <div class="badge">Node.js</div>
+                                <div class="badge">TypeScript</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="section-padding" id="features">
+            <div class="container">
+                <div style="text-align: center; max-width: 600px; margin: 0 auto var(--s-16);">
+                    <h2 style="font-size: var(--t-2xl); margin-bottom: var(--s-4);">Engineered for Developers</h2>
+                    <p class="text-muted">Focus on your content while we handle the design, responsiveness, and performance.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="card">
+                        <div class="feature-icon">✨</div>
+                        <h3 style="margin-bottom: var(--s-2);">Premium Design</h3>
+                        <p class="text-muted">Handcrafted themes following the latest industry trends. No generic templates.</p>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">🚀</div>
+                        <h3 style="margin-bottom: var(--s-2);">Instant Export</h3>
+                        <p class="text-muted">Download as a clean HTML file or a complete ZIP bundle with all assets included.</p>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon">📱</div>
+                        <h3 style="margin-bottom: var(--s-2);">Fully Responsive</h3>
+                        <p class="text-muted">Every theme is tested on mobile, tablet, and desktop to ensure a flawless experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Themes -->
+        <section class="section-padding" id="themes" style="background-color: var(--clr-surface);">
+            <div class="container">
+                <div style="text-align: center; max-width: 600px; margin: 0 auto var(--s-16);">
+                    <h2 style="font-size: var(--t-2xl); margin-bottom: var(--s-4);">Choose your foundation</h2>
+                    <p class="text-muted">Select a theme that matches your professional personality.</p>
+                </div>
+
+                <div class="themes-grid">
+                    <!-- Creative -->
+                    <div class="theme-card">
+                        <div class="theme-visual">
+                            <img src="assets/img/theme-creative.png" alt="Creative Theme" class="theme-image">
+                        </div>
+                        <div class="theme-meta">
+                            <h3 class="theme-title">Creative Brutalist</h3>
+                            <p class="theme-desc">Bold typography and unique layouts for designers and creative developers.</p>
+                            <a href="builder.html?theme=creative" class="btn btn-outline" style="width: 100%;">Use this theme</a>
+                        </div>
+                    </div>
+                    <!-- Professional -->
+                    <div class="theme-card">
+                        <div class="theme-visual">
+                            <img src="assets/img/theme-professional.png" alt="Professional Theme" class="theme-image">
+                        </div>
+                        <div class="theme-meta">
+                            <h3 class="theme-title">Corporate Minimal</h3>
+                            <p class="theme-desc">Clean, structured, and focused on readability. Perfect for enterprise roles.</p>
+                            <a href="builder.html?theme=professional" class="btn btn-outline" style="width: 100%;">Use this theme</a>
+                        </div>
+                    </div>
+                    <!-- Modern -->
+                    <div class="theme-card">
+                        <div class="theme-visual">
+                            <img src="assets/img/theme-modern.png" alt="Modern Theme" class="theme-image">
+                        </div>
+                        <div class="theme-meta">
+                            <h3 class="theme-title">Modern Startup</h3>
+                            <p class="theme-desc">Sleek dark mode and tech-focused aesthetics for software engineers.</p>
+                            <a href="builder.html?theme=modern" class="btn btn-outline" style="width: 100%;">Use this theme</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Team -->
+        <section class="section-padding" id="team">
+            <div class="container">
+                <div style="text-align: center; max-width: 600px; margin: 0 auto var(--s-16);">
+                    <h2 style="font-size: var(--t-2xl); margin-bottom: var(--s-4);">Meet the Team</h2>
+                    <p class="text-muted">The creative minds behind PortfolioDeveloper.</p>
+                </div>
+
+                <div class="grid" style="grid-template-columns: repeat(3, 1fr); gap: var(--s-8);">
+                    <div class="card" style="text-align: center;">
+                        <div style="width: 100px; height: 100px; background: var(--clr-brand-alpha); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--s-4); overflow: hidden;">
+                            <img src="https://i.ibb.co/spfryrdr/ashmeet.webp" alt="Ashmeet Kaur" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+
+                        <h3 style="font-size: var(--t-md); margin-bottom: var(--s-1);">Ashmeet Kaur</h3>
+                        <p class="text-muted" style="font-size: var(--t-xs);">0241BCA085</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="width: 100px; height: 100px; background: var(--clr-brand-alpha); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--s-4); overflow: hidden;">
+                            <img src="https://i.ibb.co/4gNpT0H5/bhoomi.webp" alt="Bhoomi" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h3 style="font-size: var(--t-md); margin-bottom: var(--s-1);">Bhoomi</h3>
+                        <p class="text-muted" style="font-size: var(--t-xs);">0241BCA099</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="width: 100px; height: 100px; background: var(--clr-brand-alpha); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--s-4); overflow: hidden;">
+                            <img src="https://i.ibb.co/nNgN7crc/jagmeet.webp" alt="Jagmeet Kaur" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <h3 style="font-size: var(--t-md); margin-bottom: var(--s-1);">Jagmeet Kaur</h3>
+                        <p class="text-muted" style="font-size: var(--t-xs);">0241BCA103</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer style="padding: var(--s-12) 0; border-top: 1px solid var(--clr-border);">
+        <div class="container">
+            <div class="flex justify-between items-center" style="flex-wrap: wrap; gap: var(--s-6);">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#4F46E5"/>
+                        <path d="M10 10H22V14H10V10ZM10 18H18V22H10V18Z" fill="white"/>
+                    </svg>
+                    <span>PortfolioDeveloper</span>
+                </div>
+                <div class="flex gap-8">
+                    <a href="#" class="nav-link">Privacy</a>
+                    <a href="#" class="nav-link">Terms</a>
+                    <a href="#" class="nav-link">Contact</a>
+                </div>
+                <p class="text-muted" style="font-size: var(--t-sm);">&copy; 2026 PortfolioDeveloper. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/generator.js"></script>
+    <script src="assets/js/builder.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/landing.js"></script>
+</body>
+</html>
